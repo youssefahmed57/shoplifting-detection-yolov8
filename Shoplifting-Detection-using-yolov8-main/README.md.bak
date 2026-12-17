@@ -1,0 +1,24 @@
+# Shoplifting Detection Using YOLOv8 🛡️
+
+A smart **Computer Vision** solution to detect shoplifting in real-time using the **YOLOv8** model.  
+
+## Overview
+This project uses advanced **image processing** and **deep learning** to identify suspicious behaviors in retail environments. By analyzing **movements, shapes, and patterns**, it distinguishes between normal shopper actions and potential theft, helping stores prevent losses and ensure safety.  
+
+## Key Features
+- **Real-time detection:** Instant alerts for potential shoplifting incidents.  
+- **Accurate analysis:** Uses YOLOv8 for high-precision object detection.  
+- **Actionable insights:** Provides analytics to improve store security measures.  
+- **Safe shopping:** Protects both customers and merchandise.  
+
+## How It Works
+1. Captures video from store cameras.  
+2. Processes frames using **YOLOv8** and image processing techniques.  
+3. Detects unusual or suspicious actions.  
+4. Sends real-time notifications to store staff.  
+
+## Sample Output
+
+
+
+#ComputerVision #YOLOv8 #ShopliftingDetection #RetailSecurity #AI #DeepLearning #LossPrevention

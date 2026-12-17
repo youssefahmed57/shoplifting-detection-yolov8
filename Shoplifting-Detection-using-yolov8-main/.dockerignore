@@ -1,0 +1,78 @@
+# Python bytecode and cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+
+# IDE and editor folders/files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Version control
+.git/
+.gitignore
+.svn/
+.hg/
+
+# Build and distribution outputs
+dist/
+build/
+out/
+
+# Test and debug artifacts
+test/
+tests/
+*_test.go
+debug/
+*.log
+
+# Environment and secrets
+.env*
+*.env
+*.pem
+*.key
+*.crt
+config.local.*
+*.local.yml
+
+# Documentation
+README*
+*.md
+docs/
+
+# Docker and compose files
+Dockerfile*
+docker-compose*
+
+# Temporary and local files
+tmp/
+temp/
+*.tmp
+.local/
+local/
+
+# Project-specific: large media and model files
+res/*.mp4
+configs/*.pt
+
+# Project-specific: macOS Finder files
+.DS_Store
+config/.DS_Store
+res/.DS_Store
+
+# Project-specific: Python cache in subfolders
+config/__pycache__/
+
+# Exclude requirements.txt (should be included)
+!requirments.txt
+
+# Exclude main scripts (should be included)
+!run.py
+!run.sh
+!shoplifting_detection.py
+!config/parameters.py

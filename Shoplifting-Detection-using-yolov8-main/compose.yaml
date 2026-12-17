@@ -1,0 +1,15 @@
+services:
+  python-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    # env_file: ./.env  # Uncomment if .env file exists
+    # No ports exposed since none are defined in Dockerfile or README
+    # No external dependencies detected in README or source code
+    # No volumes needed as there are no database or persistent data requirements
+    # Add depends_on here if you add external services in the future
+
+# No networks section needed as there is only one service and no inter-service communication
+# No volumes section needed as there are no persistent data requirements

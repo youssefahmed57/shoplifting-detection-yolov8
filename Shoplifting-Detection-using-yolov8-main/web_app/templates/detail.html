@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Detection Results - ShopGuard AI{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-bold text-white">{{ video.title }}</h1>
+        <div class="flex items-center gap-3">
+            <span
+                class="px-3 py-1 rounded-full text-sm font-medium {% if video.status == 'completed' %}bg-green-500/20 text-green-400{% else %}bg-yellow-500/20 text-yellow-400{% endif %} uppercase">
+                {{ video.status }}
+            </span>
+            <span class="text-gray-400 text-sm">{{ video.created_at|date:"M d, Y H:i" }}</span>
+        </div>
+    </div>
+
+    <!-- Video Players -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Original -->
+        <div class="space-y-3">
+            <h3 class="text-sm font-medium text-gray-400 uppercase tracking-wider">Original Footage</h3>
+            <div class="glass rounded-xl overflow-hidden border border-gray-800 shadow-2xl">
+                <video controls class="w-full aspect-video bg-black">
+                    <source src="{{ video.original_video.url }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+
+        <!-- Processed -->
+        <div class="space-y-3">
+            <h3 class="text-sm font-medium text-gray-400 uppercase tracking-wider">AI Detection Output</h3>
+            <div
+                class="glass rounded-xl overflow-hidden border border-gray-800 shadow-2xl relative min-h-[200px] flex items-center justify-center bg-black/50">
+                {% if video.processed_video %}
+                <video controls class="w-full aspect-video bg-black">
+                    <source src="{{ video.processed_video.url }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                {% else %}
+                <div class="text-center p-8">
+                    <div
+                        class="w-16 h-16 mx-auto mb-4 rounded-full border-4 border-t-blue-500 border-gray-800 animate-spin">
+                    </div>
+                    <h4 class="text-white font-medium">Processing Video...</h4>
+                    <p class="text-sm text-gray-400 mt-2">Our AI is analyzing the footage for shoplifting behavior.</p>
+                    <p class="text-xs text-gray-500 mt-4">This usually takes 1-2 minutes depending on video length.</p>
+                </div>
+                {% if video.status == 'pending' or video.status == 'processing' %}
+                <script>
+                    // Auto refresh page every 5 seconds to check status
+                    setTimeout(function () {
+                        window.location.reload();
+                    }, 5000);
+                </script>
+                {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Logs/Stats (Placeholder) -->
+    <div class="glass rounded-xl p-6 border border-gray-800">
+        <h3 class="text-lg font-semibold text-white mb-4">Detection Events</h3>
+        <div class="text-gray-400 text-sm italic">
+            {% if video.processed_video %}
+            Analysis complete. No specific events logged in database yet (Demo mode).
+            {% else %}
+            Waiting for analysis completion...
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
